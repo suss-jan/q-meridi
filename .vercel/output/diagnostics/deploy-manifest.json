@@ -1,1 +1,0 @@
-{"manifestVersion":"2.0","builds":{"@vercel/static-build:.":{"runtime":"node","framework":"astro","runtimeVersion":{"resolved":"24"},"dependencies":[{"name":"astro","type":"direct","scopes":["prod"],"requested":"^7.0.0","resolved":""}],"buildType":"app","root":".","builder":"@vercel/static-build"}},"services":{}}
