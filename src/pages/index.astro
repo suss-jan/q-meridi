@@ -1,58 +1,8 @@
 ---
-import '../styles/global.css';
+import Shell from '../layouts/Shell.astro';
+import Monitor from '../components/Monitor';
+import { fixtureRepository } from '../data/fixtures';
 ---
-
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="A global quantum sector intelligence platform connecting investment, technology, research, industry and public policy." />
-  <title>Q-Meridi</title>
-</head>
-<body>
-  <header class="header">
-    <nav class="nav">
-      <a href="/" class="logo">Q-Meridi</a>
-      <ul class="nav-links">
-        <li><a href="#investment">Investment</a></li>
-        <li><a href="#technology">Technology</a></li>
-        <li><a href="#research">Research</a></li>
-        <li><a href="#policy">Policy</a></li>
-      </ul>
-    </nav>
-  </header>
-
-  <main>
-    <section class="hero">
-      <h1>Quantum Sector Intelligence</h1>
-      <p>Connecting investment, technology, research, industry and public policy across the global quantum ecosystem.</p>
-      <a href="#investment" class="cta">Explore</a>
-    </section>
-
-    <section id="investment" class="section">
-      <h2>Investment</h2>
-      <p>Funding trends, VC activity, and market opportunities in quantum computing and quantum communications.</p>
-    </section>
-
-    <section id="technology" class="section">
-      <h2>Technology</h2>
-      <p>Hardware breakthroughs, software frameworks, and emerging quantum applications.</p>
-    </section>
-
-    <section id="research" class="section">
-      <h2>Research</h2>
-      <p>Academic papers, institutional labs, and collaborative research initiatives.</p>
-    </section>
-
-    <section id="policy" class="section">
-      <h2>Public Policy</h2>
-      <p>Government strategies, regulatory frameworks, and international cooperation.</p>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <p>&copy; 2026 Q-Meridi. All rights reserved.</p>
-  </footer>
-</body>
-</html>
+<Shell title="Monitor">
+  <Monitor snapshot={fixtureRepository.getSnapshot()} client:load />
+</Shell>

@@ -1,0 +1,8 @@
+# Product baseline — Q·Meridi
+Derived from the owner-approved direction and Q·Meridi Build Handoff v1.2. The detailed handoff and original mockups are separate review inputs.
+
+Monitor integrates three analytical pillars; Library is a shared utility. Investor: capital flows, disclosed financing, equities, financials, active investors, ETFs, investment relationships. Technology: hardware evidence, research, industry value chain, commercialisation, business development, roadmaps, runtime estimates. Jurisdiction: global comparable profiles, public investment, strategies, research ecosystems, regulation and PQC migration. Hong Kong SAR belongs in the same jurisdiction model without special placement. Cross-link via stable entity IDs. Shared change feed, catalyst calendar, historic records, sources and encyclopedia.
+
+Phase 1A: fixture-only interactive vertical slice, three views using shared components, useful empty states and local preview. Phase 1B: verified sourced datasets, typed persistence, publication gate, full pillar pages; licensed market data only after approval. Phase 2: ingestion, research/verification agents, history, investment relationships, calendar and commercialisation. No authentication, paid APIs, production hosting, financial recommendations or Q-Day forecast in the foundation.
+
+Treat scientific evidence dimensions as independent; never infer a universal hardware ranking. Distinguish peer-reviewed, preprint, demonstrated, roadmap and unknown; compare runtime studies only with explicit assumptions. Separate private closed financing, announced commitments, public funding and market cap. Record date, scope, currency, unit, methodology and provenance. No numbers from prototypes become real data.

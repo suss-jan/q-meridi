@@ -1,0 +1,18 @@
+---
+import Shell from '../layouts/Shell.astro';
+export function getStaticPaths() {
+  return [
+    { params: {section:'investor'}, props: {title:'Investor', modules:['Capital flows','Public markets','Financials','Active investors','Funds & ETFs','Investment relationships']} },
+    { params: {section:'technology'}, props: {title:'Technology', modules:['Hardware evidence','Scientific research','Business development','Commercialisation','Value chain','Runtime studies']} },
+    { params: {section:'jurisdiction'}, props: {title:'Jurisdiction', modules:['Global comparison','Public funding','National strategies','Research ecosystem','PQC migration']} },
+    { params: {section:'library'}, props: {title:'Library', modules:['Encyclopedia','Source catalogue','Methodology','Evidence definitions']} },
+  ];
+}
+const { title, modules } = Astro.props;
+---
+<Shell title={title}>
+  <h1>{title}</h1>
+  <p class="muted">Section structure only. Verified records have not been integrated.</p>
+  <div class="summary-grid">{modules.map(module => <section class="panel"><h2>{module}</h2><p class="muted">No data available in this foundation.</p></section>)}</div>
+  <a href="/">Return to Monitor</a>
+</Shell>

@@ -1,5 +1,3 @@
 import { defineConfig } from 'astro/config';
-
-export default defineConfig({
-  // Vercel adapter — add `@astrojs/vercel` later when needed
-});
+import react from '@astrojs/react';
+export default defineConfig({ output: 'static', integrations: [react()] });

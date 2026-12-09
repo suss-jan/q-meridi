@@ -1,0 +1,14 @@
+# Engineering standards
+Astro static public pages + React/TypeScript single shared-state Monitor island. Tokenised CSS initially; add TanStack Table and Apache ECharts only with an actual data/interaction requirement. Pagefind for static published content later. Typed fixture repository now, PostgreSQL/Supabase before automated real ingestion; Sanity optional. Python ingestion/validation separate from the web app. Keep network access and provider keys server-side.
+
+## Structure and clean code
+config owns branding/navigation; domain owns types and validation; data implements repository interface; components handle presentation/state; pages/layouts handle routing; styles own tokens. Separate pure calculations from rendering. No duplicated fixture data per view. Stable IDs, explicit unknown values, descriptive names, small composable modules, typed interfaces, no unexplained magic constants. Comments explain why, not obvious syntax. Prefer simple implementations over premature abstractions. Review dependency versions and licence terms; commit lockfile after verified install.
+
+## Git workflow
+main is the reviewed baseline. Branch feat/<scope>, fix/<scope>, docs/<scope>, chore/<scope>; focused conventional commits, PR with rationale, test results, screenshots and known gaps. Do not force-push or merge unreviewed code. For Grok ZIP imports use feat/grok-import-vX.Y.Z; review diff and secrets before committing. Keep public repository free of credentials, personal/private materials and non-redistributable datasets. No production deployment or paid services without owner approval.
+
+## Data governance
+Model organisations, technologies, systems, jurisdictions, securities, funds, investors, financing rounds/participation, financial metrics, quotes, policies, milestones, publications, sources, commercial/catalyst/change events and reviews. Source URL/DOI, publication/retrieval/effective date, metric/unit/context, reviewer, status and version. Discovered -> draft -> deterministic validation -> independent review -> approved -> published. Changes invalidate prior approval. Distinguish publication type from review status. Check uniqueness, references, amounts/currencies, stale quotes, duplicates, source presence and approved version. Semantic science/legal judgments need independent review. Production blocks synthetic and unapproved data; foundation production command deliberately fails closed.
+
+## Quality gates
+Run npm ci once lockfile exists, npm test, npm run check, npm run build; add Playwright desktop/mobile and axe. Verify install in clean ZIP, capture logs and screenshots. Never claim tests ran if not executed. Add unit/integration tests for approval transitions, aggregation, quote freshness and failure recovery as implementations arrive. No bypass of production gate.
