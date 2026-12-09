@@ -1,0 +1,8 @@
+---
+import Shell from '../layouts/Shell.astro';
+import Monitor from '../components/Monitor';
+import { fixtureRepository } from '../data/fixtures';
+---
+<Shell title="Monitor">
+  <Monitor snapshot={fixtureRepository.getSnapshot()} client:load />
+</Shell>

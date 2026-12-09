@@ -155,3 +155,9 @@ vite.config.ts.timestamp-*
 .nx/cache
 .nx/workspace-data
 .nx/migrate-runs
+
+# Q·Meridi local review artifacts
+playwright-report/
+test-results/
+*.zip
+.DS_Store

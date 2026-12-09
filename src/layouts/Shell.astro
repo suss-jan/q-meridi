@@ -1,0 +1,26 @@
+---
+import { site } from '../config/site';
+import '../styles/global.css';
+interface Props { title: string }
+const { title } = Astro.props;
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex,nofollow" />
+  <title>{title} | {site.name}</title>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar">
+    <a class="wordmark" href="/">{site.wordmark}</a>
+    <nav aria-label="Primary">{site.navigation.map(item => <a href={item.href} aria-current={(item.href.replace(/\/$/, '') || '/') === path ? 'page' : undefined}>{item.label}</a>)}</nav>
+    <span class="sample">SYNTHETIC REVIEW · NOT LIVE</span>
+  </header>
+  <main id="main" tabindex="-1"><slot /></main>
+  <footer class="footer">{site.tagline} · Foundation preview · No verified or live data</footer>
+</body>
+</html>
