@@ -1,0 +1,23 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "astro",
+  "installCommand": "if [ -f package-lock.json ]; then npm ci --include=dev; else npm install --include=dev; fi",
+  "buildCommand": "if [ \"$VERCEL_ENV\" = preview ]; then npm test && npm run check && npm run build; else npm run build:production; fi",
+  "outputDirectory": "dist",
+  "git": {
+    "deploymentEnabled": {
+      "main": false
+    }
+  },
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    }
+  ]
+}
