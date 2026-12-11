@@ -30,3 +30,76 @@ p{margin:6px 0 12px}.muted{color:var(--muted);font-size:13px}.eyebrow{font:11px 
 @media(max-width:1050px){.terminal-grid{grid-template-columns:1fr}.workspace{grid-template-columns:1fr}.topbar .sample{margin-left:0}}
 @media(max-width:640px){main{padding:12px}.summary-grid{grid-template-columns:1fr}.topbar{gap:12px;padding:12px}nav{gap:12px}.panel{padding:12px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
+/* v0.2 terminal workspace: compact grid, hard edges, tabular data. */
+:root{--canvas:#090e14;--panel:#101820;--surface:#15212b;--border:#293944;--text:#dbe5ed;--muted:#9bafbe;--space:6px;--radius:2px;--rail:clamp(300px,27vw,390px);--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+body{font-size:13px;line-height:1.45}
+.topbar{background:#0d151d;padding:0 14px;gap:24px;min-height:48px}
+.wordmark{color:var(--cyan);font-size:18px;letter-spacing:.12em}
+.topbar nav{gap:0;align-items:stretch}
+.topbar nav a{font:600 12px var(--mono);text-transform:uppercase;letter-spacing:.045em;padding:15px 14px;border-bottom:2px solid transparent}
+.topbar nav a[aria-current=page]{background:var(--surface);border-bottom-color:var(--cyan)}
+.topbar .sample{letter-spacing:.045em}
+main{max-width:1920px;padding:8px 12px 16px}
+.monitor{min-width:0}
+.monitor h1{font-size:24px;font-weight:580;letter-spacing:-.035em}
+.monitor .eyebrow{font-size:10px;margin:0 0 3px;letter-spacing:.12em}
+.terminal-status{display:flex;gap:18px;flex-wrap:wrap;align-items:center;border:1px solid var(--border);padding:5px 9px;background:#0e171e;font:10px var(--mono);color:var(--muted);letter-spacing:.035em}
+.terminal-status span:first-child{color:var(--amber)}
+.status-dot{width:7px;height:7px;display:inline-block;background:var(--amber);margin-right:5px}
+.monitor .page-heading{padding:12px 0 8px;align-items:center}
+.search-field{min-width:min(260px,100%)}
+.search-field label{font:11px var(--mono)}
+kbd{border:1px solid var(--border);padding:0 5px;color:var(--text);margin-left:4px}
+.monitor button,.monitor input,.monitor select{border-radius:2px;padding:5px 8px;font-size:12px;min-height:28px}
+.monitor .toolbar{margin:0 0 7px;gap:0;border:1px solid var(--border);align-items:center;background:var(--panel)}
+.toolbar-label{padding:5px 10px;color:var(--muted);font:10px var(--mono);letter-spacing:.07em}
+.monitor .toolbar button{border:0;border-left:1px solid var(--border);border-radius:0;padding:7px 12px;background:transparent}
+.monitor .toolbar button[aria-pressed=true]{color:var(--cyan);background:#1a2a35;box-shadow:inset 0 -2px var(--cyan)}
+.monitor .toolbar .rail-toggle{margin-left:auto}
+.monitor .panel{padding:8px;border-radius:2px}
+.monitor .panel h2{font:600 12px var(--mono);letter-spacing:.055em;text-transform:uppercase;color:var(--accent,var(--text));margin:-8px -8px 6px;padding:7px 9px;border-bottom:1px solid var(--border);background:#141e27}
+.monitor .summary{border-top:2px solid var(--accent)}
+.monitor .summary h2{background:transparent}
+.monitor .summary-grid{margin-bottom:6px}
+.data-lines{display:grid}
+.data-lines>div{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:4px 1px;border-bottom:1px solid #24313b}
+.data-lines>div:last-child{border-bottom:0}
+.data-lines>div>span:first-child{font-size:12px;color:var(--muted)}
+.unavailable{font:12px var(--mono);color:var(--muted)}
+.module-link{display:inline-block;font-size:11px;margin:6px 0 0}
+.module-meta{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font:10px/1.5 var(--mono);color:var(--muted);padding:4px 1px}
+.module-meta a{font-size:11px}
+.monitor table{font-size:12px;min-width:540px;font-variant-numeric:tabular-nums}
+.monitor th,.monitor td{padding:5px 8px;vertical-align:middle;border-bottom:1px solid #26343e}
+.monitor thead th{background:#18242d;font:11px var(--mono);color:var(--muted);white-space:nowrap}
+.monitor tbody tr:nth-child(even){background:#131e26}
+.monitor tbody tr.selected{background:#20333e}
+.monitor tbody tr:hover{background:#1a2934}
+.monitor tbody th[scope=row]{font-weight:500;color:var(--text)}
+.monitor .ticker{font:600 12px var(--mono);color:var(--cyan)!important}
+.market-table td{text-align:right}
+.market-table thead th:not(:first-child){text-align:right}
+.hardware-table .milestone{text-align:center;min-width:32px}
+.hardware-table abbr{text-decoration:none;border-bottom:1px dotted var(--muted)}
+.hardware-table .sort{padding:0;min-height:24px;background:transparent;border:0;color:inherit;font:inherit;text-align:left}
+.monitor .entity{padding:0 3px;color:var(--cyan);min-height:26px}
+.monitor .status{font-size:17px}
+.legend{justify-content:flex-start;gap:12px}
+.feed-filter{display:flex;gap:6px;align-items:center;justify-content:space-between;font-size:11px}
+.feed-filter select{max-width:145px}
+.monitor .event{padding:6px 2px;gap:2px;border-bottom:1px solid var(--border)}
+.monitor .event .entity{text-align:left;font-size:12px}
+.monitor .event .muted{font-size:11px}
+.monitor .pillar{font:10px var(--mono);text-transform:uppercase;letter-spacing:.06em}
+.inspector{border-color:var(--cyan)}
+.inspector dl{display:grid;gap:4px}
+.inspector dl>div{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid var(--border)}
+.inspector dd{font:11px var(--mono);margin:0 0 4px;text-align:right}
+.inspector dt{font-size:11px}
+.monitor .workspace.rail-hidden{grid-template-columns:minmax(0,1fr)}
+.monitor .terminal-grid .table-scroll table{min-width:500px}
+.monitor .terminal-detail{grid-column:1/-1}
+.footer{font:11px var(--mono);padding:8px 12px}
+@media(max-width:1050px){.monitor .workspace{grid-template-columns:minmax(0,1fr)}.topbar{padding:8px 12px;gap:10px}.topbar nav a{padding:8px}.monitor .terminal-grid{grid-template-columns:1fr}}
+@media(max-width:640px){main{padding:6px}.topbar nav{width:100%;gap:0}.topbar nav a{font-size:10px;padding:7px 5px}.terminal-status{font-size:9px;gap:5px 9px}.monitor h1{font-size:20px}.monitor .page-heading{gap:7px}.search-field{width:100%}.monitor .toolbar button{padding:6px 8px}.monitor .toolbar .rail-toggle{margin-left:0}.monitor .summary-grid{grid-template-columns:1fr}.monitor .panel{padding:7px}.monitor .panel h2{margin:-7px -7px 5px}}
